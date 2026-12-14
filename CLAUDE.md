@@ -45,4 +45,4 @@ Delegate work to the sub-agents in `.claude/agents/`. Each has its model pinned 
   - `src/lib/` — `fonts.ts` (DM Sans, Space Mono, Patrick Hand SC via `next/font`), `accents.ts` (accent → literal Tailwind classes), `site.ts` (site URL).
   - Design tokens live in the `@theme` block of `src/app/globals.css`.
 - **Rules**: Server Components only (exception: `src/components/NavLinks.tsx`, the navbar scroll-spy client island), no new dependencies without review, decorative SVGs `aria-hidden`, full literal Tailwind class strings (no string-built class names).
-- **Deploy**: host not chosen yet. Set `NEXT_PUBLIC_SITE_URL` at build time (otherwise canonical/OG/sitemap point to localhost). Add security headers/CSP on the host; deploy config needs `security-reviewer`.
+- **Deploy**: Vercel via GitHub (`Sora121367/portfolio-me`, auto-deploy on push to `main`). Site URL comes from `NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL` (set automatically by Vercel) or the override `NEXT_PUBLIC_SITE_URL`. Security headers/CSP live in `vercel.json`; changes to them need `security-reviewer`.
