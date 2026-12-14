@@ -4,7 +4,7 @@ import { Squiggle } from './decor/Squiggle';
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="px-5 pt-16 text-center lg:pt-28">
+    <section id="top" aria-labelledby="hero-title" className="px-5 pt-16 text-center lg:pt-28">
       <div className="mx-auto size-36 rounded-full bg-[conic-gradient(from_210deg,var(--color-sky),var(--color-iris),var(--color-lilac),var(--color-ice),var(--color-sky))] p-2.5 lg:size-54 lg:p-3">
         <div className="size-full overflow-hidden rounded-full border-[3px] border-black bg-linear-to-br from-iris to-lilac">
           <Image

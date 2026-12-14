@@ -5,7 +5,7 @@ export function ProjectCard({ project, accent }: { project: Project; accent: Acc
   const a = accents[accent];
   const slug = project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return (
-    <section aria-labelledby={`${slug}-name`} className="mt-10 rounded-[20px] bg-card p-6 lg:mt-14 lg:p-8">
+    <section id={slug} aria-labelledby={`${slug}-name`} className="mt-10 rounded-[20px] bg-card p-6 lg:mt-14 lg:p-8">
       <p className={`font-hand text-lg ${a.text}`}>Project</p>
       <h4 id={`${slug}-name`} className={`mt-1 font-mono text-2xl font-bold lg:text-[32px] ${a.text}`}>{project.name}</h4>
       <p className="mt-1 text-sm text-white/60">{project.context}</p>

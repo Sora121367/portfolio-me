@@ -4,7 +4,7 @@
 // Lines marked FLAVOR are narrative copy not taken verbatim from the CV: confirm with the owner.
 
 export type Accent = 'blue' | 'green' | 'yellow' | 'coral' | 'purple';
-export type IconName = 'book' | 'cap' | 'code' | 'spark' | 'send' | 'mail' | 'phone' | 'pin';
+export type IconName = 'book' | 'cap' | 'code' | 'spark' | 'send' | 'mail' | 'phone' | 'pin' | 'linkedin';
 export type ArrowVariant = 'drop-left' | 'loop-left' | 'wave-down' | 'swoop-left' | 'pointer-up' | 'dash-right';
 export type CodeTone = 'plain' | 'keyword' | 'string' | 'number' | 'comment';
 export interface CodeToken { text: string; tone?: CodeTone }
@@ -23,7 +23,7 @@ export interface Chapter {
   lead?: Lead; paragraphs: string[]; notes?: string[]; project?: Project; visual: Visual; stickies?: string[];
 }
 export interface SkillGroup { label: string; accent: Accent; items: string[] }
-export interface ContactItem { icon: IconName; lead: string; label: string; href?: string; accent?: Accent }
+export interface ContactItem { icon: IconName; lead: string; label: string; href?: string; accent?: Accent; external?: boolean }
 export interface Language { name: string; code: string; level: string }
 
 // Update width/height with the real values printed by the sharp step.
@@ -37,6 +37,7 @@ export const profile = {
   email: 'unsovannara12@gmail.com',
   phoneDisplay: '089 949 348',
   phoneE164: '+85589949348',
+  linkedin: 'https://www.linkedin.com/in/un-sovannara/',
   description:
     'Portfolio of Un Sovannara, a full-stack and AI developer from Phnom Penh, Cambodia, trained at Korea Software HRD Center. Spring Boot, Next.js, PostgreSQL, local LLMs and RAG.',
 };
@@ -193,5 +194,15 @@ export const chapters: Chapter[] = [
 export const contact: ContactItem[] = [
   { icon: 'mail', lead: 'You can write to me at', label: profile.email, href: `mailto:${profile.email}`, accent: 'green' },
   { icon: 'phone', lead: 'Or give me a call on', label: profile.phoneDisplay, href: `tel:${profile.phoneE164}`, accent: 'purple' },
+  { icon: 'linkedin', lead: 'Or connect with me on', label: 'LinkedIn', href: profile.linkedin, accent: 'blue', external: true },
   { icon: 'pin', lead: 'I’m based in', label: profile.location },
+];
+
+export interface NavLink { label: string; href: string; accent: Accent; matches?: string[] }
+export const navLinks: NavLink[] = [
+  { label: 'Home', href: '#top', accent: 'blue' },
+  { label: 'Skills', href: '#skills', accent: 'green' },
+  { label: 'Journey', href: '#journey', accent: 'yellow' },
+  { label: 'Projects', href: '#kasephal', accent: 'coral', matches: ['kasephal', 'insighthub'] },
+  { label: 'Contact', href: '#contact', accent: 'purple' },
 ];

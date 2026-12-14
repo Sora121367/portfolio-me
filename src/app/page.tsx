@@ -1,3 +1,4 @@
+import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Journey } from '@/components/Journey';
@@ -16,12 +17,14 @@ const personJsonLd = {
   telephone: profile.phoneE164,
   address: { '@type': 'PostalAddress', addressLocality: 'Phnom Penh', addressCountry: 'KH' },
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Royal University of Phnom Penh' }],
+  sameAs: [profile.linkedin],
   knowsLanguage: ['km', 'en', 'ko'],
 };
 
 export default function Page() {
   return (
     <>
+      <Navbar />
       <main id="main">
         <Hero />
         <Skills />

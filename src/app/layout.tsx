@@ -28,7 +28,10 @@ export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'dark' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${spaceMono.variable} ${patrickHand.variable}`}>
-      <body className="bg-ink font-sans text-white antialiased overflow-x-clip">{children}</body>
+      <body className="bg-ink font-sans text-white antialiased overflow-x-clip">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lemon focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-bold focus:text-black">Skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }

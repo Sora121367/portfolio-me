@@ -44,5 +44,5 @@ Delegate work to the sub-agents in `.claude/agents/`. Each has its model pinned 
   - `src/components/` — sections (`Hero`, `Skills`, `Journey`, `Connector`, `Chapter`, `ProjectCard`, `Footer`); `decor/` (SVG arrows, squiggles, sparkles, hand notes, icons); `visuals/` (polaroid, code window, notebook, app mock-ups, sticky notes).
   - `src/lib/` — `fonts.ts` (DM Sans, Space Mono, Patrick Hand SC via `next/font`), `accents.ts` (accent → literal Tailwind classes), `site.ts` (site URL).
   - Design tokens live in the `@theme` block of `src/app/globals.css`.
-- **Rules**: Server Components only, no new dependencies without review, decorative SVGs `aria-hidden`, full literal Tailwind class strings (no string-built class names).
+- **Rules**: Server Components only (exception: `src/components/NavLinks.tsx`, the navbar scroll-spy client island), no new dependencies without review, decorative SVGs `aria-hidden`, full literal Tailwind class strings (no string-built class names).
 - **Deploy**: host not chosen yet. Set `NEXT_PUBLIC_SITE_URL` at build time (otherwise canonical/OG/sitemap point to localhost). Add security headers/CSP on the host; deploy config needs `security-reviewer`.

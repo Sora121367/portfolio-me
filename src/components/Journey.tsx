@@ -8,7 +8,7 @@ import { Chapter } from './Chapter';
 
 export function Journey() {
   return (
-    <section aria-labelledby="journey-title">
+    <section id="journey" aria-labelledby="journey-title">
       <div className="hidden justify-center pt-20 md:flex">
         <Arrow id="skills-to-journey" variant="wave-down" from="var(--color-peach)" to="var(--color-iris)" />
       </div>

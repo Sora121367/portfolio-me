@@ -4,7 +4,7 @@ import { SkillChip } from './SkillChip';
 
 export function Skills() {
   return (
-    <section aria-labelledby="skills-title" className="px-5 pt-24 lg:pt-36">
+    <section id="skills" aria-labelledby="skills-title" className="px-5 pt-24 lg:pt-36">
       <h2 id="skills-title" className="text-center font-mono text-3xl font-bold lg:text-[40px]">Skills</h2>
       <div className="mx-auto mt-12 flex max-w-[1100px] flex-col gap-10 lg:mt-16 lg:gap-12">
         {skillGroups.map((g) => (
