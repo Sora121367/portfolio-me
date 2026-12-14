@@ -1,26 +1,37 @@
 import type { Accent, Lead } from '@/data/profile';
 import { accents } from '@/lib/accents';
-import { Arrow } from './decor/Arrow';
+import { Arrow, arrowGeometry } from './decor/Arrow';
 import { HandNote } from './decor/HandNote';
 import { IconBadge } from './decor/Icon';
 
-type Props = { id: string; lead: Lead; from: Accent; to: Accent };
+// Desktop layout (lg+): chapters are a two-column grid with 80px side padding; the right column's title starts at
+// 50% + 60px of the container. The arrow is drawn heading left, so a title on the right mirrors it. Its tip is
+// anchored ~30px inside the next title's left edge and ~40px above its top edge, and the badge rides the curve.
+const TIP_INSET = 30;
+const BADGE_RADIUS = 40;
 
-export function Connector({ id, lead, from, to }: Props) {
-  const left = lead.noteSide === 'left';
+type Props = { id: string; lead: Lead; from: Accent; to: Accent; titleSide: 'left' | 'right' };
+
+export function Connector({ id, lead, from, to, titleSide }: Props) {
+  const toRight = titleSide === 'right';
   const fromC = accents[from].color;
   const toC = accents[to].color;
+  const { w, head, pt } = arrowGeometry(lead.arrow);
+  // Horizontal offset of the tip / badge inside the svg, after the optional mirror.
+  const tipX = toRight ? w - head.x : head.x;
+  const base = toRight ? '50%' : '0px';
+  const titleX = toRight ? 60 : 80;
+  const arrowOffset = titleX + TIP_INSET - tipX;
+  const badgeX = pt ? (toRight ? w - pt.x : pt.x) : 0;
   return (
     <>
       <div className="relative mx-auto hidden h-[460px] max-w-[1440px] lg:block">
-        <HandNote accent={to} className={`absolute ${left ? 'left-[10%] top-[34%] max-w-[460px]' : 'right-[10%] top-[38%] max-w-[380px]'}`}>
+        <HandNote accent={to} className={`absolute top-10 ${toRight ? 'right-20 max-w-[380px]' : 'left-20 max-w-[420px]'}`}>
           {lead.note}
         </HandNote>
-        <div className={`absolute top-4 ${left ? 'left-[46%]' : 'left-[12%]'}`}>
-          <Arrow id={id} variant={lead.arrow} from={fromC} to={toC} flip={lead.flipArrow} />
-        </div>
-        {lead.badge && (
-          <div className={`absolute ${left ? 'left-[40%] top-[52%]' : 'left-[30%] top-[60%]'}`}>
+        <Arrow id={id} variant={lead.arrow} from={fromC} to={toC} flip={toRight} className="absolute top-0" style={{ left: `calc(${base} + ${arrowOffset}px)` }} />
+        {lead.badge && pt && (
+          <div className="absolute" style={{ left: `calc(${base} + ${arrowOffset + badgeX - BADGE_RADIUS}px)`, top: pt.y - BADGE_RADIUS }}>
             <IconBadge name={lead.badge} accent={to} />
           </div>
         )}

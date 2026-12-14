@@ -24,7 +24,7 @@ export function Icon({ name, className }: { name: IconName; className?: string }
 
 export function IconBadge({ name, accent }: { name: IconName; accent: Accent }) {
   return (
-    <span aria-hidden="true" className={`grid size-14 place-items-center rounded-full bg-card ring-1 ring-white/10 lg:size-20 ${accents[accent].text}`}>
+    <span aria-hidden="true" className={`pop-in grid size-14 place-items-center rounded-full bg-card ring-1 ring-white/10 lg:size-20 ${accents[accent].text}`}>
       <Icon name={name} className="size-7 lg:size-9" />
     </span>
   );

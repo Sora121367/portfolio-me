@@ -6,7 +6,7 @@ type Props = { children: ReactNode; accent: Accent; className?: string; as?: 'p'
 
 export function HandNote({ children, accent, className = '', as: Tag = 'p' }: Props) {
   return (
-    <Tag className={`font-hand text-xl leading-snug tracking-wide lg:text-[28px] lg:leading-10 ${accents[accent].text} ${className}`}>
+    <Tag className={`ink-write font-hand text-xl leading-snug tracking-wide lg:text-[28px] lg:leading-10 ${accents[accent].text} ${className}`}>
       {children}
     </Tag>
   );

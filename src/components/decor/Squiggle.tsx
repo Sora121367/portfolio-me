@@ -1,8 +1,8 @@
-type Props = { id: string; from: string; to: string; className?: string };
+type Props = { id: string; from: string; to: string; className?: string; mode?: 'load' | 'scroll' };
 
-export function Squiggle({ id, from, to, className }: Props) {
+export function Squiggle({ id, from, to, className, mode = 'scroll' }: Props) {
   return (
-    <svg viewBox="0 0 728 150" fill="none" aria-hidden="true" focusable="false" className={className}>
+    <svg viewBox="0 0 728 150" fill="none" aria-hidden="true" focusable="false" className={`${mode === 'load' ? 'hero-sweep' : 'ink-reveal'} ${className ?? ''}`}>
       <defs>
         <linearGradient id={`${id}-g`} x1="0" y1="0" x2="728" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" style={{ stopColor: from }} />

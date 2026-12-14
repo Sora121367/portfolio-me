@@ -29,7 +29,7 @@ export function Journey() {
       </div>
       {chapters.map((c, i) => (
         <Fragment key={c.id}>
-          {c.lead && <Connector id={`lead-${c.id}`} lead={c.lead} from={chapters[i - 1].accent} to={c.accent} />}
+          {c.lead && <Connector id={`lead-${c.id}`} lead={c.lead} from={chapters[i - 1].accent} to={c.accent} titleSide={i % 2 === 0 ? 'right' : 'left'} />}
           <Chapter chapter={c} index={i} />
         </Fragment>
       ))}

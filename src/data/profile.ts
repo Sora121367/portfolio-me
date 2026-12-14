@@ -5,7 +5,7 @@
 
 export type Accent = 'blue' | 'green' | 'yellow' | 'coral' | 'purple';
 export type IconName = 'book' | 'cap' | 'code' | 'spark' | 'send' | 'mail' | 'phone' | 'pin' | 'linkedin';
-export type ArrowVariant = 'drop-left' | 'loop-left' | 'wave-down' | 'swoop-left' | 'pointer-up' | 'dash-right';
+export type ArrowVariant = 'drop-left' | 'loop-left' | 'wave-down' | 'wave-short' | 'swoop-left' | 'pointer-up' | 'dash-right';
 export type CodeTone = 'plain' | 'keyword' | 'string' | 'number' | 'comment';
 export interface CodeToken { text: string; tone?: CodeTone }
 
@@ -17,7 +17,7 @@ export type Visual =
   | (VisualBase & { kind: 'app'; app: 'marketplace' | 'tutor'; label: string });
 
 export interface Project { name: string; tagline: string; context: string; role: string; tech: string[]; bullets: string[] }
-export interface Lead { note: string; arrow: ArrowVariant; noteSide: 'left' | 'right'; flipArrow?: boolean; badge?: IconName }
+export interface Lead { note: string; arrow: ArrowVariant; badge?: IconName }
 export interface Chapter {
   id: string; accent: Accent; title: string; period: string; meta?: string;
   lead?: Lead; paragraphs: string[]; notes?: string[]; project?: Project; visual: Visual; stickies?: string[];
@@ -101,7 +101,7 @@ export const chapters: Chapter[] = [
     title: 'University',
     period: '2022 – 2026',
     meta: 'Royal University of Phnom Penh',
-    lead: { note: 'Then I chose IT engineering at RUPP', arrow: 'loop-left', noteSide: 'left', badge: 'cap' },
+    lead: { note: 'Then I chose IT engineering at RUPP', arrow: 'loop-left', badge: 'cap' },
     paragraphs: [
       'Four years of a Bachelor’s Degree in Information Technology Engineering at the Royal University of Phnom Penh.',
       'Alongside the degree I wanted hands-on experience building real software, which led me to Korea Software HRD Center.', // FLAVOR
@@ -120,7 +120,7 @@ export const chapters: Chapter[] = [
     title: 'Basic Course',
     period: 'Feb – Jul 2026',
     meta: 'Korea Software HRD Center · 810 hours',
-    lead: { note: 'Then I joined Korea Software HRD Center', arrow: 'wave-down', noteSide: 'left', badge: 'code' },
+    lead: { note: 'Then I joined Korea Software HRD Center', arrow: 'wave-short', badge: 'code' },
     paragraphs: [
       'Five months of full-time training at Korea Software HRD Center: 810 hours, Monday to Friday, 7.5 hours a day.',
       'Java (J2SE, plus J2EE with Maven and MVC), the web from HTML, CSS and JavaScript to Tailwind CSS and Next.js, and Spring Boot with MyBatis, RESTful web services, Spring Security, JWT and Thymeleaf.',
@@ -147,7 +147,7 @@ export const chapters: Chapter[] = [
     title: 'Advanced Course',
     period: 'Jul – Dec 2026',
     meta: 'Korea Software HRD Center · 630 hours',
-    lead: { note: 'Then I went deeper: local LLMs and microservices', arrow: 'swoop-left', noteSide: 'right', badge: 'spark' },
+    lead: { note: 'Then I went deeper: local LLMs and microservices', arrow: 'swoop-left', badge: 'spark' },
     paragraphs: [
       'Another 630 hours at Korea Software HRD Center, from July 27 to December 3, 2026.',
       'My core track was AI Engineering, “Mastering Local LLM”: deploying and optimizing models with Python, Ollama, vLLM and Hugging Face, and building RAG pipelines with LangChain and LlamaIndex.',
@@ -176,7 +176,7 @@ export const chapters: Chapter[] = [
     title: 'Today',
     period: 'Now',
     meta: 'Phnom Penh, Cambodia',
-    lead: { note: 'I’m improving my Korean, one word at a time', arrow: 'wave-down', noteSide: 'right', flipArrow: true, badge: 'send' }, // FLAVOR
+    lead: { note: 'I’m improving my Korean, one word at a time', arrow: 'wave-short', badge: 'send' }, // FLAVOR
     paragraphs: [
       'With 1,440 hours of training at Korea Software HRD Center behind me, I’m open to Full-Stack Developer and AI Engineer roles.',
       'I enjoy working across the stack, from Spring Boot services and PostgreSQL to Next.js interfaces and local LLM features.', // FLAVOR
